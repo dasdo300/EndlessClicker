@@ -21,7 +21,6 @@ struct ClickerView: View {
             .padding()
         }
         .navigationTitle("Кликер")
-        .sensoryFeedback(.impact(.light), trigger: state.tapTexts.count)
     }
 
     // MARK: - header
