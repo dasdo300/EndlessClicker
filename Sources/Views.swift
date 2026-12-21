@@ -86,7 +86,7 @@ struct ClickerView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
             Text(value)
-                .font(.system(.caption, design: .rounded, weight: .semibold))
+                .font(.system(size: 12, weight: .semibold, design: .rounded))
                 .contentTransition(.numericText())
             Text(label)
                 .font(.caption2)
