@@ -1,0 +1,22 @@
+# Xcode (generated on CI, не хранить)
+*.xcodeproj/
+*.xcworkspace/
+*.xcarchive/
+build/
+DerivedData/
+*.ipa
+
+# macOS
+.DS_Store
+
+# Python-окружение соседнего проекта (лаунчер)
+GayLauncher/venv/
+GayLauncher/logs/
+GayLauncher/app/__pycache__/
+GayLauncher/app/core/__pycache__/
+GayLauncher/app/ui/__pycache__/
+__pycache__/
+*.pyc
+
+# Артефакты отладки
+*.log

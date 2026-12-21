@@ -1,0 +1,58 @@
+name: Build IPA (no Mac needed)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show versions
+        run: |
+          xcodebuild -version
+          swift --version
+          brew --version
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Archive (ad-hoc, no Apple account)
+        run: |
+          xcodebuild \
+            -project EndlessClicker.xcodeproj \
+            -scheme EndlessClicker \
+            -configuration Release \
+            -archivePath build/EndlessClicker.xcarchive \
+            archive \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package IPA
+        run: |
+          set -e
+          rm -rf build/Payload
+          mkdir -p build/Payload
+          cp -R build/EndlessClicker.xcarchive/Products/Applications/EndlessClicker.app build/Payload/
+          chmod -R +x build/Payload/EndlessClicker.app
+          cd build && zip -q -r EndlessClicker.ipa Payload && cd ..
+          ls -lh build/EndlessClicker.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EndlessClicker.ipa
+          path: build/EndlessClicker.ipa
+          retention-days: 30
